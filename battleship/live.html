@@ -9,12 +9,12 @@ html{min-height:100%;background:#03172d}
 body{margin:0;min-height:100vh;min-height:100svh;width:100%;color:var(--white);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#03172d url("naval-lobby.svg") center top/cover fixed no-repeat;position:relative;isolation:isolate;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,9,24,.18),rgba(0,15,36,.55) 55%,rgba(0,8,24,.9));pointer-events:none}
 #wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 clamp(10px,2vw,20px) 28px;text-shadow:0 2px 5px #001329}
-.hero{display:block;width:calc(100% + 2 * clamp(10px,2vw,20px));height:clamp(230px,34vw,360px);margin:0 calc(-1 * clamp(10px,2vw,20px));background:linear-gradient(180deg,rgba(0,8,22,.12),rgba(0,13,32,.12) 55%,rgba(0,12,30,.72)),url("naval-lobby.svg") center 38%/cover no-repeat;box-shadow:0 8px 28px #00101f99}
-.panel{position:relative;width:100%;margin:0 auto;padding:clamp(16px,3vw,28px);background:linear-gradient(145deg,rgba(5,39,70,.97),rgba(2,19,43,.97));border:3px solid #8dbbd4;border-radius:25px;outline:2px solid #13bfff;outline-offset:-9px;box-shadow:0 0 0 1px #b5f1ff66 inset,0 0 28px #00aaff55,0 18px 42px #0009}
+.hero{display:block;width:calc(100% + 2 * clamp(10px,2vw,20px));height:clamp(225px,34vw,360px);margin:0 calc(-1 * clamp(10px,2vw,20px));background-color:#03172d;background-position:center top;background-size:100% 100%;background-repeat:no-repeat;box-shadow:0 8px 28px #00101f99}
+.panel{position:relative;width:100%;margin:0 auto;padding:clamp(20px,3.4vw,38px);background:linear-gradient(145deg,rgba(5,39,70,.97),rgba(2,19,43,.97));border:3px solid #8dbbd4;border-radius:26px;outline:2px solid #13bfff;outline-offset:-9px;box-shadow:0 0 0 1px #b5f1ff66 inset,0 0 28px #00aaff55,0 18px 42px #0009}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 12px}
-.brand{font-size:clamp(20px,4vw,30px);font-weight:1000;letter-spacing:2px;color:#f5fbff;text-shadow:0 2px 0 #06284b,0 0 14px #3bd4ff}
+.brand{font-size:clamp(22px,4vw,32px);font-weight:1000;letter-spacing:3px;color:#f5fbff;text-shadow:0 2px 0 #06284b,0 0 14px #3bd4ff}
 .status{font-size:clamp(11px,1.5vw,14px);color:#c6e5f4;text-align:right}
-.turn{margin:7px 0 14px;padding:12px;background:linear-gradient(100deg,#073b61,#07517b,#052d50);border:2px solid #4bcfff;border-radius:15px;color:var(--gold);font-size:clamp(17px,2.4vw,24px);font-weight:900;text-align:center}
+.turn{margin:18px 0 24px;padding:15px;background:linear-gradient(100deg,#073b61,#07517b,#052d50);border:2px solid #4bcfff;border-radius:15px;color:var(--gold);font-size:clamp(19px,2.4vw,27px);font-weight:900;text-align:center}
 #boards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .board{background:rgba(5,35,61,.94);border:2px solid #48bfe9;border-radius:15px;padding:13px;min-width:0;box-shadow:inset 0 0 14px #0879b944}
 .boardhead{display:flex;justify-content:space-between;gap:5px;font-size:15px;margin-bottom:10px;color:#eaf8ff}
@@ -28,7 +28,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .test{display:flex;gap:9px;margin-top:14px}
 .test input{min-width:0;flex:1;background:rgba(0,14,33,.96);color:white;border:2px solid #35c8f4;border-radius:14px;padding:13px 16px;font:inherit}
 .test button{background:linear-gradient(180deg,#19a9df,#0870ad 58%,#075183);color:white;border:2px solid #8ce7ff;border-radius:14px;padding:10px 18px;font-weight:900;font-size:16px}
-@media(max-width:560px){body{background-attachment:scroll}.hero{height:clamp(230px,62vw,280px);background-position:center 38%}.panel{padding:18px 16px;border-radius:22px}.brand{font-size:clamp(18px,5vw,25px)}.turn{font-size:18px}.grid{gap:6px}.cell{border-radius:9px}.test input{padding:12px;font-size:16px}.test button{padding:8px 14px}}
+@media(max-width:560px){body{background-attachment:scroll}.hero{height:clamp(225px,64vw,270px);background-position:center top}.panel{padding:20px 17px;border-radius:26px}.brand{font-size:clamp(22px,6vw,30px)}.turn{font-size:clamp(20px,5vw,25px);margin:18px 0 24px;padding:15px}.grid{gap:6px}.cell{border-radius:9px}.test input{padding:12px;font-size:16px}.test button{padding:8px 14px}}
 </style></head>
 <body><div id="wrap"><div class="hero" role="img" aria-label="BATTLESHIP Sail or Sink Smoke After Dark banner"></div><section class="panel">
 <div class="top"><div class="brand">⚓ BATTLESHIP LIVE</div><div class="status" id="connection">Connecting…</div></div>
@@ -38,6 +38,19 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 <div class="feed" id="feed"></div>
 <div class="test"><input id="testCommand" placeholder="Test command: !fire B2"><button id="testBtn">Test</button></div>
 </section></div>
+<script>
+(async()=>{
+ try{
+  const pieces=await Promise.all([1,2,3,4].map(async n=>{
+   const r=await fetch("hero-image-"+n+".b64",{cache:"force-cache"});
+   if(!r.ok)throw new Error("Hero image segment "+n+" unavailable");
+   return (await r.text()).trim();
+  }));
+  const lobbyArt='url("data:image/webp;base64,'+pieces.join("")+'")';
+  document.querySelector(".hero").style.backgroundImage=lobbyArt;
+ }catch(e){console.warn("Battleship LIVE hero image could not be loaded",e)}
+})();
+</script>
 <script>
 const qs=new URLSearchParams(location.search),room=(qs.get('room')||'').trim().toUpperCase(),captain=(qs.get('name')||'TikTok Crew').trim();
 const $=id=>document.getElementById(id);let peer,conn,myId=null,players=[],guesses=[],phase='lobby',attempt=0,rankOrder=[],targetId=null,lastShot=null,connected=false,lastShotSeen=null,lastShotByUser={};
