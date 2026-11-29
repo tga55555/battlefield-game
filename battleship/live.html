@@ -1,18 +1,29 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SEA HUNT — TikTok LIVE Overlay</title>
+<title>BATTLESHIP — Smoke After Dark LIVE Overlay</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:transparent;color:#f1fbff;font:15px system-ui,sans-serif}
-#wrap{width:min(100%,560px);margin:0 auto;padding:10px;text-shadow:0 2px 4px #00121d}
-.panel{background:linear-gradient(145deg,#071d2bf2,#0b3043f2);border:1px solid #55cde0aa;border-radius:16px;padding:13px;box-shadow:0 8px 28px #00121d88}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px}.brand{font-size:21px;font-weight:900;letter-spacing:2px;color:#69e6f2}.status{font-size:11px;color:#b6dce8;text-align:right}
-.turn{margin:9px 0;padding:9px 10px;background:#173c50;border-radius:9px;color:#ffe08a;font-weight:800;text-align:center}
-#boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.board{background:#061b29;border:1px solid #2d6075;border-radius:11px;padding:9px;min-width:0}.boardhead{display:flex;justify-content:space-between;gap:5px;font-size:12px;margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.cell{aspect-ratio:1;border-radius:5px;background:linear-gradient(145deg,#15536e,#07344d);border:1px solid #287b96;display:grid;place-items:center;font-size:clamp(13px,3vw,20px);font-weight:900}.hit{background:radial-gradient(circle,#ffe29a,#ff742c 45%,#8e2939 80%)}.miss{background:#394d58;color:#c6d4db}.foot{font-size:11px;color:#c0d8e2;margin-top:9px;line-height:1.4}.feed{max-height:72px;overflow:hidden;font-size:11px;color:#c7e5ee;margin-top:7px}.feed div{padding:2px 0}.test{display:flex;gap:6px;margin-top:8px}.test input{min-width:0;flex:1;background:#061827;color:white;border:1px solid #3d7084;border-radius:7px;padding:8px}.test button{background:#176b83;color:white;border:0;border-radius:7px;padding:8px 12px;font-weight:700}
-@media(max-width:350px){#boards{grid-template-columns:1fr}.brand{font-size:18px}}
+:root{color-scheme:dark;--cyan:#55d9ff;--gold:#ffda70;--white:#f4fbff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:transparent;color:var(--white);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#wrap{width:min(100%,760px);margin:0 auto;padding:10px;text-shadow:0 2px 5px #001329}
+.hero{height:clamp(112px,25vw,190px);width:100%;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#00152b00,#00152b55),url("naval-cinematic-header.jpg") center 42%/cover no-repeat;box-shadow:0 7px 20px #0008}
+.panel{background:linear-gradient(145deg,rgba(3,34,62,.97),rgba(0,14,34,.98) 62%,rgba(2,31,55,.97));border:3px solid #8dbbd4;border-radius:0 0 19px 19px;outline:2px solid #13bfff;outline-offset:-7px;padding:13px;box-shadow:inset 0 0 0 2px #e1f7ff55,inset 0 0 25px #0879b966,0 12px 30px #0009}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 8px}
+.brand{font-size:clamp(17px,4vw,25px);font-weight:1000;letter-spacing:2px;color:#f5fbff;text-shadow:0 2px 0 #06284b,0 0 14px #3bd4ff}
+.status{font-size:11px;color:#c6e5f4;text-align:right}
+.turn{margin:7px 0 10px;padding:10px;background:linear-gradient(100deg,#073b61,#07517b,#052d50);border:1px solid #4bcfff;border-radius:10px;color:var(--gold);font-weight:900;text-align:center}
+#boards{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.board{background:rgba(5,35,61,.94);border:2px solid #48bfe9;border-radius:12px;padding:10px;min-width:0;box-shadow:inset 0 0 14px #0879b944}
+.boardhead{display:flex;justify-content:space-between;gap:5px;font-size:13px;margin-bottom:8px;color:#eaf8ff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:min(100%,390px);margin:0 auto}
+.cell{aspect-ratio:1;border-radius:9px;background:#086b9e url("naval-ocean.svg") center/cover;border:2px solid #63dfff;display:grid;place-items:center;font-size:clamp(18px,4vw,28px);font-weight:1000;box-shadow:inset 0 0 12px #baf6ff33,0 0 8px #00aaff44}
+.hit{background:radial-gradient(circle,#fff0a6,#ff742c 48%,#7d172b 90%)}.miss{background:#354b59;color:#d6e7ef}
+.foot{font-size:12px;color:#c8e3f1;margin-top:9px;line-height:1.45}.feed{max-height:68px;overflow:hidden;font-size:11px;color:#c7e5ee;margin-top:7px}.feed div{padding:2px 0}
+.test{display:flex;gap:7px;margin-top:9px}.test input{min-width:0;flex:1;background:rgba(0,14,33,.96);color:white;border:2px solid #35c8f4;border-radius:9px;padding:10px;font:inherit}.test button{background:linear-gradient(180deg,#19a9df,#075183);color:white;border:2px solid #8ce7ff;border-radius:9px;padding:8px 14px;font-weight:900}
+@media(max-width:380px){#wrap{padding:7px}.hero{height:105px}.panel{padding:10px}.brand{font-size:16px}.grid{gap:4px}}
 </style></head>
-<body><div id="wrap"><section class="panel">
-<div class="top"><div class="brand">⚓ SEA HUNT LIVE</div><div class="status" id="connection">Connecting…</div></div>
+<body><div id="wrap"><div class="hero" role="img" aria-label="BATTLESHIP Sail or Sink Smoke After Dark banner"></div><section class="panel">
+<div class="top"><div class="brand">⚓ BATTLESHIP LIVE</div><div class="status" id="connection">Connecting…</div></div>
 <div class="turn" id="turn">Connecting to battle room…</div>
 <div id="boards"></div>
 <div class="foot" id="help">Viewers: type <b>!fire B2</b> when the named TikTok Crew player has the turn. Grid coordinates are A1–C3.</div>
@@ -33,8 +44,8 @@ else if(phase==='guess'){$('turn').textContent=shooter?.name?.trim().toLowerCase
 else if(phase==='rank')$('turn').textContent='Waiting for the host to enter the next battle rankings…';
 else $('turn').textContent='Waiting for the host to begin the battle…';
 $('boards').innerHTML='';players.filter(p=>p.id===targetId).forEach(p=>{const box=document.createElement('div');box.className='board';const head=document.createElement('div');head.className='boardhead';const name=document.createElement('b');name.textContent=p.name+(p.eliminated?' — ELIMINATED':'');const score=document.createElement('span');score.textContent=guesses.filter(g=>g.hit&&g.by===p.id).length+' hit';head.append(name,score);box.append(head);const grid=document.createElement('div');grid.className='grid';for(let i=0;i<9;i++){const b=document.createElement('div');b.className='cell';const g=guesses.find(x=>x.cell===i);if(g){b.classList.add(g.hit?'hit':'miss');b.textContent=g.hit?'✹':'·'}if(lastShot&&lastShot.cell===i){b.style.outline='2px solid #ffe08a'}grid.append(b)}box.append(grid);$('boards').append(box)})}
-function connect(){if(!room){status('Add room code in URL');$('turn').textContent='Set ?room=YOURROOMCODE in the overlay URL.';return}peer=new Peer();peer.on('open',()=>{conn=peer.connect('sh-'+room.toLowerCase(),{reliable:true,metadata:{name:captain}});conn.on('open',()=>{connected=true;status('Connected · '+room);conn.send({type:'spectator-join',name:captain});log('SEA HUNT spectator connected.');});conn.on('data',d=>{if(d.type==='welcome'){myId=peer.id;return}if(d.type==='state')render(d)});conn.on('close',()=>{connected=false;status('Disconnected — refresh overlay')});conn.on('error',()=>status('Room connection error'))});peer.on('error',e=>status('Peer error: '+e.type))}
-let chatSocket;function connectTikFinity(){try{chatSocket=new WebSocket('ws://localhost:21213/');chatSocket.onopen=()=>{status(connected?'Room + TikFinity connected':'TikFinity connected · joining room');log('TikFinity chat connected.');};chatSocket.onmessage=e=>{try{const msg=JSON.parse(e.data);if(msg.event==='chat')handleChat(msg.data||{})}catch(_){}};chatSocket.onclose=()=>{status('TikFinity offline — start desktop app');setTimeout(connectTikFinity,4000)};chatSocket.onerror=()=>{status('Start TikFinity Desktop App on this PC')}}catch(_){status('Could not connect to TikFinity')}}
+function connect(){if(!room){status('Add room code in URL');$('turn').textContent='Set ?room=YOURROOMCODE in the overlay URL.';return}peer=new Peer();peer.on('open',()=>{conn=peer.connect('sh-'+room.toLowerCase(),{reliable:true,metadata:{name:captain}});conn.on('open',()=>{connected=true;status('Connected · '+room);conn.send({type:'spectator-join',name:captain});log('BATTLESHIP spectator connected.');});conn.on('data',d=>{if(d.type==='welcome'){myId=peer.id;return}if(d.type==='state')render(d)});conn.on('close',()=>{connected=false;status('Disconnected — refresh overlay')});conn.on('error',()=>status('Room connection error'))});peer.on('error',e=>status('Peer error: '+e.type))}
+let chatSocket;function connectTikFinity(){try{chatSocket=new WebSocket('ws://localhost:21213/');chatSocket.onopen=()=>{status(connected?'Room + TikFinity connected':'TikFinity connected · joining room');log('TikFinity chat connected.');};chatSocket.onmessage=e=>{try{const msg=JSON.parse(e.data);if(msg.event==='chat')handleChat(msg.data||{})}catch(_){}};chatSocket.onclose=()=>{status('TikFinity runs on streaming PC');setTimeout(connectTikFinity,4000)};chatSocket.onerror=()=>{status('TikFinity runs on streaming PC')}}catch(_){status('Could not connect to TikFinity')}}
 $('testBtn').onclick=()=>{const m=/^!fire\s+([A-C]\s*[1-3])$/i.exec($('testCommand').value.trim());if(m)fire(m[1],'Local test');else log('Try !fire B2')};
 if(room)connect();connectTikFinity();
 </script></body></html>
