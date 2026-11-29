@@ -82,15 +82,47 @@ body:before{background:linear-gradient(180deg,rgba(0,8,22,.08),rgba(0,10,26,.18)
  .test button{padding:8px 14px;font-size:17px}
 }
 
+
+/* Match the host page framing: keep the complete ship-and-ocean header visible. */
+body{
+ background-image:linear-gradient(180deg,rgba(0,8,22,.16) 0%,rgba(0,12,30,.26) 42%,rgba(0,8,24,.58) 100%),url("naval-lobby.jpg");
+ background-position:center top;background-size:cover;background-repeat:no-repeat;background-attachment:scroll;
+}
+body:before{background:linear-gradient(180deg,rgba(0,8,22,.08),rgba(0,10,26,.18) 42%,rgba(0,8,24,.55))}
+#wrap{max-width:1040px;padding:0 clamp(10px,2vw,20px) 0}
+.hero{
+ height:clamp(220px,31vw,390px);min-height:0;
+ background-position:center center!important;background-size:100% 100%!important;
+ margin:0 calc(-1 * clamp(10px,2vw,20px));
+}
+.panel{margin:0 auto 18px!important}
+.top{justify-content:flex-end;min-height:18px;padding:0 2px 10px}
+.brand-footer{
+ position:relative;display:flex;align-items:center;justify-content:center;
+ width:100%;margin:8px auto 0;padding:14px 10px calc(20px + env(safe-area-inset-bottom));
+ color:#aeb9c2;font-size:clamp(13px,1.8vw,18px);font-weight:1000;
+ letter-spacing:clamp(1px,.3vw,2.5px);text-align:center;
+ text-shadow:0 2px 0 #101820,0 4px 7px #000;
+ -webkit-text-stroke:.3px #303b44;
+ background:linear-gradient(180deg,rgba(0,10,25,.08),rgba(0,8,22,.72));
+}
+@media(max-width:560px){
+ #wrap{max-width:none;padding:0 10px 0}
+ .hero{height:clamp(220px,65vw,275px);min-height:0;background-position:center center!important;background-size:100% 100%!important}
+ .panel{margin:0 auto 14px!important;padding:24px 14px 24px;border-radius:19px}
+ .top{padding:0 2px 10px}
+ .brand-footer{font-size:12px;line-height:1.4;letter-spacing:1px;margin-top:4px;padding:14px 10px calc(20px + env(safe-area-inset-bottom))}
+}
+
 </style></head>
 <body><div id="wrap"><div class="hero" role="img" aria-label="BATTLESHIP Sail or Sink Smoke After Dark banner"></div><section class="panel">
-<div class="top"><div class="brand">⚓ BATTLESHIP LIVE</div><div class="status" id="connection">Connecting…</div></div>
+<div class="top"><div class="status" id="connection">Connecting…</div></div>
 <div class="turn" id="turn">Connecting to battle room…</div>
 <div id="boards"></div>
 <div class="foot" id="help">Viewers: type <b>!fire B2</b> when the named TikTok Crew player has the turn. Grid coordinates are A1–C3.</div>
 <div class="feed" id="feed"></div>
 <div class="test"><input id="testCommand" placeholder="Test command: !fire B2"><button id="testBtn">Test</button></div>
-</section></div>
+</section><footer class="brand-footer">BATTLESHIP · SMOKE AFTER DARK SHOWDOWN</footer></div>
 <script>
 (async()=>{
  try{
